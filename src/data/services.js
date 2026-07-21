@@ -1,0 +1,132 @@
+// Mock data — replace with a GET /api/services call once the backend is wired up.
+export const services = [
+  {
+    id: 'student-visa',
+    slug: 'student-visa',
+    icon: 'GraduationCap',
+    title: 'Student Visa',
+    tagline: 'From offer letter to enrolment',
+    summary:
+      'End-to-end support for students heading abroad — university shortlisting, SOPs, financial documentation, and the visa interview itself.',
+    from: 'Offer Letter',
+    to: 'Enrolment',
+    processingTime: '4–8 weeks',
+    documentsRequired: 12,
+    successRate: '96%',
+    includes: [
+      'University and course shortlisting',
+      'Statement of purpose review',
+      'Financial and sponsorship documentation',
+      'Visa interview preparation',
+      'Pre-departure briefing',
+    ],
+    eligibility: [
+      'Confirmed offer letter from a recognised institution',
+      'Proof of funds covering tuition and living costs',
+      'English proficiency test score (IELTS/TOEFL/PTE)',
+    ],
+  },
+  {
+    id: 'work-visa',
+    slug: 'work-visa',
+    icon: 'Briefcase',
+    title: 'Work Visa',
+    tagline: 'From job offer to first day',
+    summary:
+      'Guidance for skilled professionals with a job offer abroad — sponsorship paperwork, credential assessments, and dependent visas.',
+    from: 'Job Offer',
+    to: 'Work Permit',
+    processingTime: '6–12 weeks',
+    documentsRequired: 10,
+    successRate: '93%',
+    includes: [
+      'Employer sponsorship documentation',
+      'Skills and credential assessment',
+      'Work permit application filing',
+      'Dependent visa coordination',
+      'Relocation checklist',
+    ],
+    eligibility: [
+      'Valid job offer or employment contract',
+      'Relevant work experience or qualification',
+      'Employer sponsorship (where required)',
+    ],
+  },
+  {
+    id: 'visit-visa',
+    slug: 'visit-visa',
+    icon: 'Plane',
+    title: 'Visit Visa',
+    tagline: 'From itinerary to boarding gate',
+    summary:
+      'Tourist, family-visit, and business-travel visas handled from itinerary planning through to consulate submission.',
+    from: 'Itinerary',
+    to: 'Boarding Gate',
+    processingTime: '1–3 weeks',
+    documentsRequired: 7,
+    successRate: '97%',
+    includes: [
+      'Itinerary and invitation letter drafting',
+      'Travel and medical insurance guidance',
+      'Consulate appointment scheduling',
+      'Document checklist and review',
+    ],
+    eligibility: [
+      'Valid passport with 6+ months validity',
+      'Proof of return travel and accommodation',
+      'Proof of sufficient funds for the trip',
+    ],
+  },
+  {
+    id: 'business-visa',
+    slug: 'business-visa',
+    icon: 'Building2',
+    title: 'Business Visa',
+    tagline: 'From invitation to boardroom',
+    summary:
+      'For conferences, client meetings, and short-term business engagements — fast turnaround, minimal back-and-forth.',
+    from: 'Invitation',
+    to: 'Boardroom',
+    processingTime: '2–4 weeks',
+    documentsRequired: 8,
+    successRate: '95%',
+    includes: [
+      'Business invitation letter verification',
+      'Company registration documentation',
+      'Consulate liaison',
+      'Fast-track appointment booking',
+    ],
+    eligibility: [
+      'Formal invitation from the host company',
+      'Proof of employment or business ownership',
+      'Financial standing documentation',
+    ],
+  },
+  {
+    id: 'dependent-visa',
+    slug: 'dependent-visa',
+    icon: 'Users',
+    title: 'Dependent Visa',
+    tagline: 'From application to arrival',
+    summary:
+      'Spouse, partner, and child visas processed alongside a primary applicant\u2019s student or work visa.',
+    from: 'Application',
+    to: 'Arrival',
+    processingTime: '4–10 weeks',
+    documentsRequired: 9,
+    successRate: '94%',
+    includes: [
+      'Relationship and marriage documentation',
+      'Joint financial evidence review',
+      'School enrolment guidance for children',
+      'Coordinated filing with the primary visa',
+    ],
+    eligibility: [
+      'Primary applicant has an approved or in-process visa',
+      'Proof of relationship (marriage/birth certificates)',
+      'Sufficient combined financial evidence',
+    ],
+  },
+];
+
+export const getServiceBySlug = (slug) => services.find((s) => s.slug === slug);

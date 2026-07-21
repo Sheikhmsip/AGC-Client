@@ -4,6 +4,13 @@ import StatTicker from '../components/common/StatTicker.jsx';
 import { destinations } from '../data/countries.js';
 import { stats } from '../data/stats.js';
 import StampBadge from '../components/common/StampBadge.jsx';
+import SectionEyebrow from '../components/common/SectionEyebrow.jsx';
+import BoardingPassCard from '../components/common/BoardingPassCard.jsx';
+import { services } from '../data/services.js';
+import ProcessStep from '../components/common/ProcessStep.jsx';
+import { process } from '../data/process.js';
+import TestimonialCard from '../components/common/TestimonialCard.jsx';
+import { testimonials } from '../data/testimonials.js';
 
 
 export default function Home() {
@@ -63,7 +70,86 @@ export default function Home() {
           </div>
         </div>
       </section>
+ {/* SERVICES OVERVIEW */}
+      <section className="max-w-6xl mx-auto px-6 py-20">
+        <SectionEyebrow tone="light">Services</SectionEyebrow>
+        <h2 className="font-display text-3xl md:text-4xl text-navy mb-4 max-w-lg">
+          Every route abroad, one file at a time
+        </h2>
+        <p className="text-ink/70 max-w-xl mb-12">
+          Pick the visa that matches your plan. Each one comes with a fixed process, a document
+          checklist, and a consultant who has filed it before.
+        </p>
+        <div className="grid md:grid-cols-3 gap-x-8 gap-y-14">
+          {services.slice(0, 3).map((service) => (
+            <BoardingPassCard key={service.id} service={service} />
+          ))}
+        </div>
+        <div className="text-center mt-12">
+          <Button to="/services" variant="outlineNavy">
+            See all services
+            <ArrowRight className="w-4 h-4" />
+          </Button>
+        </div>
+      </section>
 
+      {/* PROCESS — a real sequence, so numbering earns its place here */}
+      <section className="bg-navy-soft/5 border-y border-navy/5">
+        <div className="max-w-6xl mx-auto px-6 py-20 grid md:grid-cols-[1fr_1.4fr] gap-12">
+          <div>
+            <SectionEyebrow tone="light">The Process</SectionEyebrow>
+            <h2 className="font-display text-3xl text-navy mb-4">
+              Five stops between here and your visa
+            </h2>
+            <p className="text-ink/70 max-w-sm">
+              We run the same disciplined process for every applicant, regardless of destination
+              or visa type.
+            </p>
+          </div>
+          <div>
+            {process.map((item, i) => (
+              <ProcessStep
+                key={item.step}
+                step={item.step}
+                title={item.title}
+                description={item.description}
+                isLast={i === process.length - 1}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* TESTIMONIALS */}
+      <section className="max-w-6xl mx-auto px-6 py-20">
+        <SectionEyebrow tone="light">Applicants who have travelled</SectionEyebrow>
+        <h2 className="font-display text-3xl text-navy mb-12 max-w-lg">
+          What the process looks like from their side
+        </h2>
+        <div className="grid md:grid-cols-3 gap-6">
+          {testimonials.map((t) => (
+            <TestimonialCard key={t.name} testimonial={t} />
+          ))}
+        </div>
+      </section>
+
+      {/* CTA BANNER */}
+      <section className="bg-primary">
+        <div className="max-w-6xl mx-auto px-6 py-14 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div>
+            <h2 className="font-display text-2xl md:text-3xl text-navy mb-2">
+              Ready to find out which visa fits?
+            </h2>
+            <p className="text-navy/70 max-w-md">
+              A 30-minute consultation is enough to map your route, timeline, and document list.
+            </p>
+          </div>
+          <Button to="/contact" variant="outlineNavy" className="bg-navy text-paper border-navy hover:bg-navy-soft shrink-0">
+            Book Free Consultation
+            <ArrowRight className="w-4 h-4" />
+          </Button>
+        </div>
+      </section>
      
     </>
   );
